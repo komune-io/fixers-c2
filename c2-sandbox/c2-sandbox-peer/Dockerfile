@@ -1,4 +1,4 @@
-ARG VERSION_ALPINE=3.24.3
+ARG VERSION_ALPINE=3.25.0
 ARG VERSION_FABRIC=2.5.16
 
 # gosu comes from its release, checked against its published SHA-256, rather than from apt: on GitHub's ubuntu-26.04
