@@ -1,7 +1,6 @@
 package s2.sample.orderbook.storing.app.ssm.config
 
 import org.springframework.context.annotation.Configuration
-import org.springframework.stereotype.Service
 import s2.dsl.automate.builder.s2
 import s2.sample.subautomate.domain.OrderBookState
 import s2.sample.subautomate.domain.Role
@@ -11,7 +10,6 @@ import s2.sample.subautomate.domain.orderbook.OrderBookCloseCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookCreateCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookPublishCommand
 import s2.sample.subautomate.domain.orderbook.OrderBookUpdateCommand
-import s2.spring.automate.executor.S2AutomateExecutorSpring
 import s2.spring.automate.ssm.S2SsmConfigurerAdapter
 import ssm.chaincode.dsl.model.Agent
 import io.komune.c2.chaincode.dsl.ChaincodeUri
@@ -44,10 +42,6 @@ class OrderBookAutomateConfig(
     override fun signerAgent(): Agent = Agent.loadFromFile(name = "ssm-admin", filename = "user/ssm-admin")
 
 }
-
-@Service
-class OrderBookS2Aggregate : S2AutomateExecutorSpring<OrderBookState, OrderBookId, OrderBook>()
-
 
 fun orderBookAutomate2(unique: String) = s2 {
     name = "S2OrderBook-$unique-2"

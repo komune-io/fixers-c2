@@ -1,11 +1,5 @@
 package s2.sample.did.domain
 
-import kotlinx.serialization.Serializable
-import s2.dsl.automate.S2Command
-import s2.dsl.automate.S2Event
-import s2.dsl.automate.S2InitCommand
-import s2.dsl.automate.S2Role
-import s2.dsl.automate.S2State
 import s2.dsl.automate.builder.s2
 import s2.sample.did.domain.features.DidAddPublicKeyCommand
 import s2.sample.did.domain.features.DidCreateCommand
@@ -35,28 +29,3 @@ val didS2 = s2 {
         role = DidRole.Owner()
     }
 }
-
-@Serializable
-sealed class DidRole : S2Role {
-    class Admin : DidRole()
-    class Owner : DidRole()
-
-    override fun toString(): String = this::class.simpleName.orEmpty()
-}
-
-@Serializable
-open class DidState(
-    override val position: Int,
-) : S2State {
-    @Serializable
-    class Created : DidState(0)
-
-    @Serializable
-    class Activated : DidState(1)
-
-    @Serializable
-    class Revoked : DidState(2)
-}
-interface DidInitCommand : S2InitCommand
-interface DidCommand : S2Command<DidId>
-interface DidEvent : S2Event<DidState, DidId>
