@@ -15,12 +15,6 @@ typealias SsmVersion = String
 
 const val DEFAULT_VERSION = "1.0.0"
 
-@JsExport
-@JsName("SsmUriDTO")
-interface SsmUriDTO {
-    val uri: String
-}
-
 fun SsmUriDTO.burst() = SsmUri(uri)
 fun SsmUriDTO.asChaincodeUri() = SsmUri(uri).chaincodeUri
 

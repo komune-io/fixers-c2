@@ -114,14 +114,3 @@ EVENT: WithS2Id<ID>
         functions.ssmSessionPerformActionFunction.invoke(toPerform).collect()
     }
 }
-
-enum class Action {
-    CREATE, UPDATE
-}
-
-data class ExecutableAction<EVENT>(
-    val event: EVENT,
-    val iteration: Int?
-) {
-    val action: Action = if(iteration == null) Action.CREATE else Action.UPDATE
-}

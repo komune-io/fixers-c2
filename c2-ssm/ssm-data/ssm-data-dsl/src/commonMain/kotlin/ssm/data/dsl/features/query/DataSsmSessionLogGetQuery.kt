@@ -7,9 +7,6 @@ import kotlin.js.JsName
 import kotlinx.serialization.Serializable
 import ssm.chaincode.dsl.model.SessionName
 import ssm.chaincode.dsl.model.uri.SsmUri
-import ssm.chaincode.dsl.model.uri.SsmUriDTO
-import ssm.data.dsl.model.DataSsmSessionState
-import ssm.data.dsl.model.DataSsmSessionStateDTO
 
 /**
  * Retrieve the state of a session corresponding to a given transaction within the blockchain.
@@ -20,23 +17,6 @@ import ssm.data.dsl.model.DataSsmSessionStateDTO
  */
 typealias DataSsmSessionLogGetQueryFunction
         = F2Function<DataSsmSessionLogGetQueryDTO, DataSsmSessionLogGetQueryResultDTO>
-
-@JsExport
-@JsName("DataSsmSessionLogGetQueryDTO")
-interface DataSsmSessionLogGetQueryDTO : DataQueryDTO {
-    /**
-     * Identifier of the session to retrieve.
-     * @example [ssm.data.dsl.model.DataSsmSession.sessionName]
-     */
-    val sessionName: SessionName
-
-    /**
-     * Identifier of the transaction to retrieve.
-     * @example [ssm.chaincode.dsl.blockchain.Transaction.transactionId]
-     */
-    val txId: TransactionId
-    override val ssmUri: SsmUriDTO
-}
 
 /**
  * @d2 query
@@ -53,26 +33,3 @@ class DataSsmSessionLogGetQuery(
     override val txId: TransactionId,
     override val ssmUri: SsmUri,
 ) : DataSsmSessionLogGetQueryDTO
-
-@JsExport
-@JsName("DataSsmSessionLogGetQueryResultDTO")
-interface DataSsmSessionLogGetQueryResultDTO {
-    /**
-     * The retrieved session state and transaction.
-     */
-    val item: DataSsmSessionStateDTO?
-}
-
-/**
- * @d2 event
- * @parent [DataSsmSessionLogGetQueryFunction]
- * @title Get Session Log: Result
- */
-@Serializable
-@JsExport
-@JsName("DataSsmSessionLogGetQueryResult")
-// @JsExport: a data class would add copy and componentN to the JS surface.
-@Suppress("UseDataClass")
-class DataSsmSessionLogGetQueryResult(
-    override val item: DataSsmSessionState?,
-) : DataSsmSessionLogGetQueryResultDTO

@@ -97,15 +97,3 @@ internal class JsonUtilsTest {
         assertThat(result.pub).isEqualTo(original.pub)
     }
 }
-
-data class WithLocalDateTime(val time: LocalDateTime)
-
-data class WithLocalDateTimeAsMapKey(val times: Map<LocalDateTime, String>)
-
-data class WithTimestamp(val timestamp: Long)
-
-data class WithNullableField(val name: String, val optional: String?)
-
-data class SimpleItem(val name: String)
-
-data class ItemWithValue(val name: String, val value: Int)

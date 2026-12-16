@@ -2,11 +2,9 @@ package ssm.tx.dsl.features.ssm
 
 import f2.dsl.fnc.F2Function
 import io.komune.c2.chaincode.dsl.ChaincodeUriDTO
-import io.komune.c2.chaincode.dsl.TransactionId
 import ssm.chaincode.dsl.model.AgentName
 import ssm.chaincode.dsl.model.Ssm
 import ssm.tx.dsl.features.SsmCommandDTO
-import ssm.tx.dsl.features.SsmCommandResultDTO
 
 /**
  * Creates an SSM.
@@ -29,12 +27,3 @@ class SsmCreateCommand(
      */
     val ssm: Ssm,
 ) : SsmCommandDTO
-
-/**
- * @d2 event
- * @parent [SsmTxCreateFunction]
- * @title Create SSM: Response
- */
-class SsmCreateResult(
-    override val transactionId: TransactionId
-) : SsmCommandResultDTO

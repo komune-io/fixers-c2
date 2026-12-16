@@ -144,9 +144,3 @@ class SsmRequester(
         private const val HANDLE_RESPONSE_EXCERPT_LIMIT = 200
     }
 }
-
-data class SsmApiQuery(
-    val chaincodeUri: ChaincodeUri,
-    val value: String,
-    val query: HasGet,
-)

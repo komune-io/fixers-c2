@@ -12,13 +12,6 @@ import kotlinx.serialization.Serializable
  */
 typealias ChaincodeId = String
 
-@JsExport
-@JsName("ChaincodeDTO")
-interface ChaincodeDTO {
-    val id: ChaincodeId
-    val channelId: ChannelId
-}
-
 @Serializable
 @JsExport
 @JsName("Chaincode")

@@ -5,14 +5,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.toList
 import org.slf4j.LoggerFactory
-import s2.automate.core.context.AutomateContext
 import s2.automate.core.context.InitTransitionAppliedContext
 import s2.automate.core.persist.PersistOutcome
 import s2.dsl.automate.S2Automate
 import s2.dsl.automate.S2State
 import s2.dsl.automate.model.WithS2Id
 import s2.dsl.automate.model.WithS2State
-import ssm.chaincode.dsl.model.SessionName
 import ssm.chaincode.dsl.query.SsmGetSessionLogsQueryResult
 import ssm.sdk.core.command.SsmPerformCommand
 import ssm.sdk.core.command.SsmStartCommand
@@ -90,18 +88,6 @@ internal class SsmReconciler<EVENT>(
             intendedNode == onChainNode
         }.getOrDefault(intended == onChain.toString())
     }
-}
-
-/** A persisted command paired with the on-chain state it intended to write, for [SsmReconciler]. */
-internal class ReconcileCandidate<EVENT>(
-    val sessionName: SessionName,
-    val targetIteration: Int,
-    val intendedPublic: String,
-    val event: EVENT,
-    val automateContext: AutomateContext<S2Automate>,
-    val base: PersistOutcome<EVENT>,
-) {
-    val msgId: String get() = base.msgId
 }
 
 /** Pairs an init context with the on-chain state its start command intends to write. */

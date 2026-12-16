@@ -4,7 +4,6 @@ import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlinx.serialization.Serializable
 import ssm.chaincode.dsl.model.Agent
-import ssm.chaincode.dsl.model.ChaincodeId
 import ssm.chaincode.dsl.model.SsmGrant
 import ssm.chaincode.dsl.model.SsmSessionState
 
@@ -24,13 +23,3 @@ sealed class DocType<out T : Any>(
     object State : DocType<SsmSessionState>("state")
     object Chaincode : DocType<ChaincodeLscc>("state")
 }
-
-@Serializable
-@JsExport
-@JsName("ChaincodeLscc")
-// _id and _rev are the CouchDB field names; @JsExport: a data class would add copy and componentN to JS.
-@Suppress("ConstructorParameterNaming", "UseDataClass")
-class ChaincodeLscc(
-    val _id: ChaincodeId,
-    val _rev: String,
-)

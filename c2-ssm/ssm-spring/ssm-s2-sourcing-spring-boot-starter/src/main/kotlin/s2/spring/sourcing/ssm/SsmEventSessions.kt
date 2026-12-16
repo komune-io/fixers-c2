@@ -9,8 +9,6 @@ import kotlinx.serialization.serializer
 import s2.dsl.automate.S2Automate
 import s2.dsl.automate.model.WithS2Id
 import ssm.chaincode.dsl.model.SessionName
-import ssm.chaincode.dsl.model.SsmContext
-import ssm.chaincode.dsl.model.SsmSession
 import ssm.chaincode.dsl.model.SsmSessionStateLog
 import ssm.chaincode.dsl.model.uri.ChaincodeUri
 import ssm.chaincode.dsl.model.uri.toSsmUri
@@ -18,9 +16,6 @@ import ssm.chaincode.dsl.query.SsmGetSessionLogsQuery
 import ssm.chaincode.dsl.query.SsmGetSessionLogsQueryResult
 import ssm.data.dsl.features.query.DataSsmSessionGetQuery
 import ssm.data.dsl.features.query.DataSsmSessionListQuery
-import ssm.sdk.core.command.SsmPerformCommand
-import ssm.sdk.core.command.SsmStartCommand
-import java.util.UUID
 
 /** Names, looks up and reads the sessions an [EventPersisterSsm] stores its events in. */
 internal class SsmEventSessions<EVENT, ID : Any>(
@@ -57,40 +52,6 @@ internal class SsmEventSessions<EVENT, ID : Any>(
     ).invokeWith(functions.dataSsmSessionListQueryFunction)
         .items
         .map { it.sessionName }
-}
-
-/** Builds the chaincode commands an [EventPersisterSsm] sends for each event. */
-internal class SsmEventCommands<EVENT : Any>(
-    private val s2Automate: S2Automate,
-    private val target: SsmSourcingTarget,
-    private val format: SsmEventFormat<EVENT>,
-) {
-
-    fun start(event: EVENT, sessionName: SessionName) = SsmStartCommand(
-        msgId = UUID.randomUUID().toString(),
-        session = SsmSession(
-            ssm = s2Automate.name,
-            session = sessionName,
-            roles = mapOf(target.agentSigner.name to s2Automate.transitions.first().role.name),
-            public = format.encode(event),
-            private = emptyMap(),
-        ),
-        signerName = target.agentSigner.name,
-        chaincodeUri = target.chaincodeUri,
-    )
-
-    fun perform(event: EVENT, sessionName: SessionName, iteration: Int) = SsmPerformCommand(
-        msgId = UUID.randomUUID().toString(),
-        action = requireNotNull(event::class.simpleName) { "An anonymous class cannot name an SSM action" },
-        context = SsmContext(
-            session = sessionName,
-            public = format.encode(event),
-            private = emptyMap(),
-            iteration = iteration,
-        ),
-        signerName = target.agentSigner.name,
-        chaincodeUri = target.chaincodeUri,
-    )
 }
 
 @OptIn(InternalSerializationApi::class)

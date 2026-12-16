@@ -6,28 +6,6 @@ import f2.dsl.fnc.operators.Batch
 import kotlin.js.JsExport
 import kotlinx.serialization.Serializable
 
-/**
- * The configuration needed for a batch.
- * @d2 model
- * @parent [ssm.chaincode.dsl.SsmChaincodeD2Model]
- */
-@JsExport
-interface BatchPropertiesDTO {
-    /**
-     * The size of the batch.
-     */
-    val timeout: Int
-    /**
-     * The size of the batch.
-     */
-    val size: Int
-
-    /**
-     * The concurrency level of the batch.
-     */
-    val concurrency: Int
-}
-
 // A data class would add copy and componentN to the exported JS surface.
 @Suppress("UseDataClass")
 @JsExport

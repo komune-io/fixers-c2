@@ -101,8 +101,3 @@ class DataSsmSessionConvertFunctionImpl(
 
 
 }
-
-data class DataSsmSessionConvertQuery(
-    val ssmUri: SsmUri,
-    val sessionState: SsmSessionState
-)

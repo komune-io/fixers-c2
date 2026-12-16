@@ -8,9 +8,7 @@ import org.assertj.core.api.Assertions
 import ssm.chaincode.dsl.config.SsmBatchProperties
 import ssm.chaincode.dsl.config.SsmChaincodeProperties
 import ssm.chaincode.dsl.model.SessionName
-import ssm.chaincode.dsl.model.SsmAction
 import ssm.chaincode.dsl.model.SsmName
-import ssm.chaincode.dsl.model.SsmRole
 import ssm.chaincode.dsl.model.SsmSessionState
 import ssm.chaincode.dsl.model.SsmSessionStateDTO
 import ssm.chaincode.dsl.model.SsmSessionStateLog
@@ -187,12 +185,3 @@ abstract class SsmQueryStep {
 
     protected abstract suspend fun listAdmins(): List<String>
 }
-
-data class CucumberSessionLog(
-    val current: Int,
-    val iteration: Int,
-    val originAction: SsmAction?,
-    val originFrom: Int?,
-    val originTo: Int?,
-    val originRole: SsmRole?,
-)

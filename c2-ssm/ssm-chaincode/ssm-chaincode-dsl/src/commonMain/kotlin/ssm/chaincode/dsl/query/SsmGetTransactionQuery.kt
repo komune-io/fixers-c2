@@ -7,7 +7,6 @@ import io.komune.c2.chaincode.dsl.TransactionId
 import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlinx.serialization.Serializable
-import ssm.chaincode.dsl.SsmItemResultDTO
 import ssm.chaincode.dsl.SsmQueryDTO
 
 /**
@@ -30,15 +29,3 @@ data class SsmGetTransactionQuery(
     override val chaincodeUri: ChaincodeUri,
     val id: TransactionId,
 ) : SsmQueryDTO
-
-/**
- * @d2 event
- * @parent [SsmGetTransactionQueryFunction]
- * @title Get a transaction: Result
- */
-@Serializable
-@JsExport
-@JsName("SsmGetTransactionQueryResult")
-class SsmGetTransactionQueryResult(
-    override val item: Transaction?,
-) : SsmItemResultDTO<Transaction>
