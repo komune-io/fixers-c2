@@ -1,6 +1,5 @@
 package ssm.data.dsl.model
 
-import io.komune.c2.chaincode.dsl.Transaction
 import io.komune.c2.chaincode.dsl.TransactionDTO
 import kotlin.js.JsExport
 import kotlin.js.JsName

@@ -2,7 +2,6 @@ package ssm.chaincode.dsl.query
 
 import f2.dsl.fnc.F2Function
 import io.komune.c2.chaincode.dsl.ChaincodeUri
-import io.komune.c2.chaincode.dsl.Transaction
 import io.komune.c2.chaincode.dsl.TransactionId
 import kotlin.js.JsExport
 import kotlin.js.JsName
