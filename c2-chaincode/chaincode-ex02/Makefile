@@ -1,3 +1,4 @@
+include ../../infra/hadolint/hadolint.mk
 EX02_CHAINCODE_DOCKERFILE 	:= Dockerfile
 EX02_CHAINCODE_NAME 		:= c2-chaincode-ex02
 EX02_CHAINCODE_IMG 			:= ${EX02_CHAINCODE_NAME}:${VERSION}
@@ -9,7 +10,7 @@ test:
 
 # chaincode-ex02
 lint:
-	docker run --rm -i hadolint/hadolint < Dockerfile
+	docker run --rm -i ${HADOLINT_IMAGE} < Dockerfile
 
 build:
 	docker buildx build --output type=docker,compression=gzip,force-compression=true \

@@ -1,3 +1,4 @@
+include ../../infra/hadolint/hadolint.mk
 include ../config/.env
 export
 
@@ -10,7 +11,7 @@ FABRIC_PEER_LATEST 		:= ${FABRIC_PEER_NAME}:latest
 package: lint build test push
 
 lint:
-	docker run --rm -i hadolint/hadolint < Dockerfile
+	docker run --rm -i ${HADOLINT_IMAGE} < Dockerfile
 
 test:
 	@echo No test to run
