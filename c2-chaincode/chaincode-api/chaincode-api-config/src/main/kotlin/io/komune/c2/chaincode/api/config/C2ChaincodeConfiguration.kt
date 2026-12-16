@@ -1,7 +1,5 @@
 package io.komune.c2.chaincode.api.config
 
-import f2.dsl.fnc.operators.BATCH_DEFAULT_CONCURRENCY
-import f2.dsl.fnc.operators.BATCH_DEFAULT_SIZE
 import f2.dsl.fnc.operators.Batch
 import io.komune.c2.chaincode.dsl.ChannelId
 import io.komune.c2.chaincode.dsl.Endorser
@@ -77,9 +75,4 @@ class C2ChaincodeConfiguration(
         const val CCID_SEPARATOR = "/"
         private const val DEFAULT_LABEL = "default"
     }
-}
-
-open class BatchProperties {
-    var size: Int = BATCH_DEFAULT_SIZE
-    var concurrency: Int = BATCH_DEFAULT_CONCURRENCY
 }
