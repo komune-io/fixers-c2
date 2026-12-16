@@ -1,3 +1,4 @@
+include ../../infra/hadolint/hadolint.mk
 include ../config/.env
 export
 
@@ -11,7 +12,7 @@ clean:
 	@echo No test to run
 
 lint:
-	docker run --rm -i hadolint/hadolint < Dockerfile
+	docker run --rm -i ${HADOLINT_IMAGE} < Dockerfile
 
 test:
 	@echo No test to run

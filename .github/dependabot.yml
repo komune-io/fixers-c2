@@ -36,6 +36,10 @@ updates:
     directory: "/c2-sandbox/c2-sandbox-ssm-gateway"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "docker"
+    directory: "/infra/hadolint"
+    schedule:
+      interval: "weekly"
   - package-ecosystem: "docker-compose"
     directory: "/infra/docker-compose"
     schedule:
