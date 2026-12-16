@@ -230,14 +230,6 @@ private const val OUTCOME_REJECTED = "Rejected"
 private const val OUTCOME_TRANSIENT = "Transient"
 private const val OUTCOME_INDETERMINATE = "Indeterminate"
 
-internal data class OutcomeWire(
-    val transactionId: String? = null,
-    val blockNumber: Long? = null,
-    val payload: String? = null,
-    val errorCode: String? = null,
-    val errorMessage: String? = null,
-)
-
 internal fun InvokeEnvelope<OutcomeWire>.toCommandOutcome(): CommandOutcome {
     val outcomeStr = when (type) {
         InvokeType.Outcome.COMMITTED -> "Committed"

@@ -1,9 +1,7 @@
 package ssm.tx.dsl.features.ssm
 
-import f2.dsl.cqrs.Event
 import f2.dsl.fnc.F2Function
 import io.komune.c2.chaincode.dsl.ChaincodeUriDTO
-import io.komune.c2.chaincode.dsl.TransactionId
 import ssm.chaincode.dsl.model.Agent
 import ssm.chaincode.dsl.model.AgentName
 import ssm.chaincode.dsl.model.Ssm
@@ -38,12 +36,3 @@ class SsmInitCommand(
      */
     val agent: Agent,
 ) : SsmCommandDTO
-
-/**
- * @d2 event
- * @parent [SsmTxInitFunction]
- * @title Initialize SSM: Response
- */
-class SsmInitdResult(
-    val results: List<TransactionId>
-) : Event

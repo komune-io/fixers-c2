@@ -2,11 +2,9 @@ package ssm.tx.dsl.features.user
 
 import f2.dsl.fnc.F2Function
 import io.komune.c2.chaincode.dsl.ChaincodeUriDTO
-import io.komune.c2.chaincode.dsl.TransactionId
 import ssm.chaincode.dsl.model.Agent
 import ssm.chaincode.dsl.model.AgentName
 import ssm.tx.dsl.features.SsmCommandDTO
-import ssm.tx.dsl.features.SsmCommandResultDTO
 
 /**
  * A new user is registered by an admin, Agent structure is signed with the admin private key.
@@ -32,12 +30,3 @@ class SsmUserRegisterCommand(
      */
     val agent: Agent,
 ) : SsmCommandDTO
-
-/**
- * @d2 event
- * @parent [SsmTxUserRegisterFunction]
- * @title Register User: Response
- */
-class SsmUserRegisteredResult(
-    override val transactionId: TransactionId
-) : SsmCommandResultDTO

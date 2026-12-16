@@ -14,7 +14,6 @@ import ssm.chaincode.dsl.model.SsmName
 import ssm.chaincode.dsl.model.SsmSessionStateDTO
 import ssm.chaincode.dsl.model.SsmSessionStateLog
 import ssm.chaincode.dsl.model.uri.SsmUri
-import ssm.couchdb.dsl.model.DocTypeName
 import ssm.couchdb.dsl.query.CouchdbAdminListQuery
 import ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQuery
 import ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQueryResultDTO
@@ -146,8 +145,3 @@ class CouchdbSsmSteps : SsmQueryStep(), En {
         const val GLUE = "ssm.couchdb.bdd"
     }
 }
-
-data class CucumberChanges(
-    val objectId: String,
-    val docType: DocTypeName,
-)

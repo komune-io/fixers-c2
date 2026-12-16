@@ -9,7 +9,6 @@ import ssm.chaincode.dsl.SsmQueryDTO
 import ssm.chaincode.dsl.model.SessionName
 import ssm.chaincode.dsl.model.SsmName
 import ssm.chaincode.dsl.model.SsmSessionState
-import ssm.chaincode.dsl.model.SsmSessionStateLog
 
 /**
  * Retrieves the logs of a session since its creation.
@@ -41,17 +40,3 @@ class SsmGetSessionLogsQuery(
      */
     val sessionName: SessionName,
 ) : SsmQueryDTO
-
-/**
- * @d2 event
- * @parent [SsmGetSessionLogsQueryFunction]
- * @title Get Session Logs: Result
- */
-@Serializable
-@JsExport
-@JsName("SsmGetSessionLogsQueryResult")
-data class SsmGetSessionLogsQueryResult(
-    val ssmName: SsmName,
-    val sessionName: SessionName,
-    val logs: List<SsmSessionStateLog>,
-)

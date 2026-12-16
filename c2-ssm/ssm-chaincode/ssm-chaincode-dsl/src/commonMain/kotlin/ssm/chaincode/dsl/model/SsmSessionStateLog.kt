@@ -5,21 +5,6 @@ import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlinx.serialization.Serializable
 
-@JsExport
-@JsName("SsmSessionStateLogDTO")
-interface SsmSessionStateLogDTO {
-    /**
-     * Id of the [Transaction][ssm.chaincode.dsl.blockchain.Transaction] the state is originated from.
-     * @example [ssm.chaincode.dsl.blockchain.Transaction.transactionId]
-     */
-    val txId: TransactionId
-
-    /**
-     * The state generated with the transaction.
-     */
-    val state: SsmSessionStateDTO
-}
-
 /**
  * Associates a session state with the actual blockchain transaction that lead to it.
  * @d2 model

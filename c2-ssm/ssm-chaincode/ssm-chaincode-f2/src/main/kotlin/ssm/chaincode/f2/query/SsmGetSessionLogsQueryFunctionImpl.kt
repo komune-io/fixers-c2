@@ -5,7 +5,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import ssm.chaincode.dsl.config.SsmBatchProperties
 import ssm.chaincode.dsl.config.toBatch
-import ssm.chaincode.dsl.model.SsmName
 import ssm.chaincode.dsl.query.SsmGetSessionLogsQuery
 import ssm.chaincode.dsl.query.SsmGetSessionLogsQueryFunction
 import ssm.chaincode.dsl.query.SsmGetSessionLogsQueryResult
@@ -44,8 +43,3 @@ class SsmGetSessionLogsQueryFunctionImpl(
         }
     }
 }
-
-data class GetLogQueryWithSsmName(
-    val ssmName: SsmName,
-    val getLogQuery: GetLogQuery,
-)

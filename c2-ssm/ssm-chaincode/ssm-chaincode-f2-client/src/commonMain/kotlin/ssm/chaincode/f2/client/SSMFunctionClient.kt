@@ -9,6 +9,4 @@ fun ssmClient(urlBase: String,): F2SupplierSingle<SSMFunctionClient> = F2Supplie
         SSMFunctionClient(s2Client)
     }
 }
-interface SSMRemoteFunction
-
 open class SSMFunctionClient(val client: F2Client) : SSMRemoteFunction

@@ -5,8 +5,6 @@ import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlinx.serialization.Serializable
 import ssm.chaincode.dsl.model.uri.SsmUri
-import ssm.data.dsl.model.DataSsmSession
-import ssm.data.dsl.model.DataSsmSessionDTO
 
 /**
  * Retrieve a list of all known sessions of a given SSM.
@@ -16,10 +14,6 @@ import ssm.data.dsl.model.DataSsmSessionDTO
  * @title List Sessions
  */
 typealias DataSsmSessionListQueryFunction = F2Function<DataSsmSessionListQueryDTO, DataSsmSessionListQueryResultDTO>
-
-@JsExport
-@JsName("DataSsmSessionListQueryDTO")
-interface DataSsmSessionListQueryDTO : DataQueryDTO
 
 /**
  * @d2 query
@@ -34,26 +28,3 @@ interface DataSsmSessionListQueryDTO : DataQueryDTO
 class DataSsmSessionListQuery(
     override val ssmUri: SsmUri,
 ) : DataSsmSessionListQueryDTO
-
-@JsExport
-@JsName("DataSsmSessionListQueryResultDTO")
-interface DataSsmSessionListQueryResultDTO {
-    /**
-     * List of all the retrieved sessions.
-     */
-    val items: List<DataSsmSessionDTO>
-}
-
-/**
- * @d2 event
- * @parent [DataSsmSessionListQueryFunction]
- * @title List Sessions: Result
- */
-@Serializable
-@JsExport
-@JsName("DataSsmSessionListQueryResult")
-// @JsExport: a data class would add copy and componentN to the JS surface.
-@Suppress("UseDataClass")
-class DataSsmSessionListQueryResult(
-    override val items: List<DataSsmSession>,
-) : DataSsmSessionListQueryResultDTO

@@ -2,7 +2,6 @@ package ssm.chaincode.dsl.config
 
 import kotlin.js.JsExport
 import kotlin.js.JsName
-import kotlinx.serialization.Serializable
 
 /**
  * The configuration needed for reaching the SSM chaincode.
@@ -18,12 +17,3 @@ interface SsmChaincodePropertiesDTO {
      */
     val url: String
 }
-
-// A data class would add copy and componentN to the exported JS surface.
-@Suppress("UseDataClass")
-@Serializable
-@JsExport
-@JsName("ChaincodeSsmConfig")
-class SsmChaincodeProperties(
-    override val url: String,
-) : SsmChaincodePropertiesDTO

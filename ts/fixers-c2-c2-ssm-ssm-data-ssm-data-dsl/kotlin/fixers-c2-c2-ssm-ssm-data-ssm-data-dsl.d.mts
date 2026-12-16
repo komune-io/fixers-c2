@@ -332,15 +332,6 @@ export declare namespace PagePagination {
         const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface BlockDTO {
-    readonly blockId: number;
-    readonly previousHash: Int8Array;
-    readonly dataHash: Int8Array;
-    readonly transactions: KtList<TransactionDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.BlockDTO": unique symbol;
-    };
-}
 export declare class Block implements BlockDTO {
     constructor(blockId: number, previousHash: Int8Array, dataHash: Int8Array, transactions: KtList<Transaction>);
     get blockId(): number;
@@ -355,10 +346,13 @@ export declare namespace Block {
         const constructor: abstract new () => Block;
     }
 }
-export declare interface ChaincodeUriDTO {
-    readonly uri: string;
+export declare interface BlockDTO {
+    readonly blockId: number;
+    readonly previousHash: Int8Array;
+    readonly dataHash: Int8Array;
+    readonly transactions: KtList<TransactionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.ChaincodeUriDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.BlockDTO": unique symbol;
     };
 }
 export declare class ChaincodeUri implements ChaincodeUriDTO {
@@ -391,11 +385,10 @@ export declare namespace ChaincodeUri {
         }
     }
 }
-export declare interface IdentitiesInfoDTO {
-    readonly id: string;
-    readonly mspid: string;
+export declare interface ChaincodeUriDTO {
+    readonly uri: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.IdentitiesInfoDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.ChaincodeUriDTO": unique symbol;
     };
 }
 export declare class IdentitiesInfo implements IdentitiesInfoDTO {
@@ -410,16 +403,11 @@ export declare namespace IdentitiesInfo {
         const constructor: abstract new () => IdentitiesInfo;
     }
 }
-export declare interface TransactionDTO {
-    readonly transactionId: string;
-    readonly blockId: number;
-    readonly timestamp: bigint;
-    readonly isValid: boolean;
-    readonly channelId: string;
-    readonly creator: IdentitiesInfoDTO;
-    readonly nonce: Int8Array;
+export declare interface IdentitiesInfoDTO {
+    readonly id: string;
+    readonly mspid: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.TransactionDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.IdentitiesInfoDTO": unique symbol;
     };
 }
 export declare class Transaction implements TransactionDTO {
@@ -439,11 +427,17 @@ export declare namespace Transaction {
         const constructor: abstract new () => Transaction;
     }
 }
-export declare interface SsmQueryDTO extends Query {
-    readonly chaincodeUri: ChaincodeUri;
+export declare interface TransactionDTO {
+    readonly transactionId: string;
+    readonly blockId: number;
+    readonly timestamp: bigint;
+    readonly isValid: boolean;
+    readonly channelId: string;
+    readonly creator: IdentitiesInfoDTO;
+    readonly nonce: Int8Array;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.SsmQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
+        readonly "io.komune.c2.chaincode.dsl.TransactionDTO": unique symbol;
+    };
 }
 export declare interface SsmItemResultDTO<T> extends Event {
     readonly item: Nullable<T>;
@@ -456,6 +450,12 @@ export declare interface SsmItemsResultDTO<T> extends Event {
     readonly __doNotUseOrImplementIt: {
         readonly "ssm.chaincode.dsl.SsmItemsResultDTO": unique symbol;
     } & Event["__doNotUseOrImplementIt"];
+}
+export declare interface SsmQueryDTO extends Query {
+    readonly chaincodeUri: ChaincodeUri;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.chaincode.dsl.SsmQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare interface BatchPropertiesDTO {
     readonly timeout: number;
@@ -478,12 +478,6 @@ export declare namespace SsmBatchProperties {
         const constructor: abstract new () => SsmBatchProperties;
     }
 }
-export declare interface SsmChaincodePropertiesDTO {
-    readonly url: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.config.SsmChaincodePropertiesDTO": unique symbol;
-    };
-}
 export declare class ChaincodeSsmConfig implements SsmChaincodePropertiesDTO {
     constructor(url: string);
     get url(): string;
@@ -495,11 +489,10 @@ export declare namespace ChaincodeSsmConfig {
         const constructor: abstract new () => ChaincodeSsmConfig;
     }
 }
-export declare interface AgentDTO {
-    readonly name: string;
-    readonly pub: Int8Array;
+export declare interface SsmChaincodePropertiesDTO {
+    readonly url: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.AgentDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.config.SsmChaincodePropertiesDTO": unique symbol;
     };
 }
 export declare class Agent implements AgentDTO {
@@ -529,11 +522,11 @@ export declare namespace Agent {
         }
     }
 }
-export declare interface ChaincodeDTO {
-    readonly id: string;
-    readonly channelId: string;
+export declare interface AgentDTO {
+    readonly name: string;
+    readonly pub: Int8Array;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.ChaincodeDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.model.AgentDTO": unique symbol;
     };
 }
 export declare class Chaincode implements ChaincodeDTO {
@@ -552,11 +545,32 @@ export declare namespace Chaincode {
         const constructor: abstract new () => Chaincode;
     }
 }
-export declare interface SsmDTO {
-    readonly name: string;
-    readonly transitions: KtList<SsmTransitionDTO>;
+export declare interface ChaincodeDTO {
+    readonly id: string;
+    readonly channelId: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.model.ChaincodeDTO": unique symbol;
+    };
+}
+export declare class Credit implements CreditDTO {
+    constructor(amount: number);
+    get amount(): number;
+    copy(amount?: number): Credit;
+    toString(): string;
+    hashCode(): number;
+    equals(other: Nullable<unknown>): boolean;
+    readonly __doNotUseOrImplementIt: CreditDTO["__doNotUseOrImplementIt"];
+}
+export declare namespace Credit {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => Credit;
+    }
+}
+export declare interface CreditDTO {
+    readonly amount: number;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.chaincode.dsl.model.CreditDTO": unique symbol;
     };
 }
 export declare class Ssm implements SsmDTO {
@@ -574,15 +588,6 @@ export declare namespace Ssm {
     namespace $metadata$ {
         const constructor: abstract new () => Ssm;
     }
-}
-export declare interface SsmContextDTO extends WithPrivate {
-    readonly session: string;
-    readonly public: string;
-    readonly iteration: number;
-    readonly private: Nullable<KtMap<string, string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmContextDTO": unique symbol;
-    } & WithPrivate["__doNotUseOrImplementIt"];
 }
 export declare class SsmContext implements SsmContextDTO {
     constructor(session: string, _public: string, iteration: number, _private?: Nullable<KtMap<string, string>>);
@@ -602,12 +607,20 @@ export declare namespace SsmContext {
         const constructor: abstract new () => SsmContext;
     }
 }
-export declare interface SsmGrantDTO {
-    readonly user: string;
+export declare interface SsmContextDTO extends WithPrivate {
+    readonly session: string;
+    readonly public: string;
     readonly iteration: number;
-    readonly credits: KtMap<string, CreditDTO>;
+    readonly private: Nullable<KtMap<string, string>>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmGrantDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.model.SsmContextDTO": unique symbol;
+    } & WithPrivate["__doNotUseOrImplementIt"];
+}
+export declare interface SsmDTO {
+    readonly name: string;
+    readonly transitions: KtList<SsmTransitionDTO>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.chaincode.dsl.model.SsmDTO": unique symbol;
     };
 }
 export declare class SsmGrant {
@@ -626,36 +639,13 @@ export declare namespace SsmGrant {
         const constructor: abstract new () => SsmGrant;
     }
 }
-export declare interface CreditDTO {
-    readonly amount: number;
+export declare interface SsmGrantDTO {
+    readonly user: string;
+    readonly iteration: number;
+    readonly credits: KtMap<string, CreditDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.CreditDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.model.SsmGrantDTO": unique symbol;
     };
-}
-export declare class Credit implements CreditDTO {
-    constructor(amount: number);
-    get amount(): number;
-    copy(amount?: number): Credit;
-    toString(): string;
-    hashCode(): number;
-    equals(other: Nullable<unknown>): boolean;
-    readonly __doNotUseOrImplementIt: CreditDTO["__doNotUseOrImplementIt"];
-}
-export declare namespace Credit {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => Credit;
-    }
-}
-export declare interface SsmSessionDTO extends WithPrivate {
-    readonly ssm: Nullable<string>;
-    readonly session: string;
-    readonly roles: Nullable<KtMap<string, string>>;
-    readonly public: Nullable<unknown>;
-    readonly private: Nullable<KtMap<string, string>>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmSessionDTO": unique symbol;
-    } & WithPrivate["__doNotUseOrImplementIt"];
 }
 export declare class SsmSession implements SsmSessionDTO {
     constructor(ssm: string, session: string, roles: KtMap<string, string>, _public: string, _private?: Nullable<KtMap<string, string>>);
@@ -672,18 +662,15 @@ export declare namespace SsmSession {
         const constructor: abstract new () => SsmSession;
     }
 }
-export declare interface SsmSessionStateDTO extends SsmSessionDTO, WithPrivate {
+export declare interface SsmSessionDTO extends WithPrivate {
     readonly ssm: Nullable<string>;
     readonly session: string;
     readonly roles: Nullable<KtMap<string, string>>;
     readonly public: Nullable<unknown>;
     readonly private: Nullable<KtMap<string, string>>;
-    readonly origin: Nullable<SsmTransitionDTO>;
-    readonly current: number;
-    readonly iteration: number;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmSessionStateDTO": unique symbol;
-    } & WithPrivate["__doNotUseOrImplementIt"] & SsmSessionDTO["__doNotUseOrImplementIt"];
+        readonly "ssm.chaincode.dsl.model.SsmSessionDTO": unique symbol;
+    } & WithPrivate["__doNotUseOrImplementIt"];
 }
 export declare class SsmSessionState implements SsmSessionStateDTO {
     constructor(ssm: Nullable<string>, session: string, roles: Nullable<KtMap<string, string>>, _public: Nullable<unknown>, _private: Nullable<KtMap<string, string>> | undefined, origin: Nullable<SsmTransition>, current: number, iteration: number);
@@ -707,12 +694,18 @@ export declare namespace SsmSessionState {
         const constructor: abstract new () => SsmSessionState;
     }
 }
-export declare interface SsmSessionStateLogDTO {
-    readonly txId: string;
-    readonly state: SsmSessionStateDTO;
+export declare interface SsmSessionStateDTO extends SsmSessionDTO, WithPrivate {
+    readonly ssm: Nullable<string>;
+    readonly session: string;
+    readonly roles: Nullable<KtMap<string, string>>;
+    readonly public: Nullable<unknown>;
+    readonly private: Nullable<KtMap<string, string>>;
+    readonly origin: Nullable<SsmTransitionDTO>;
+    readonly current: number;
+    readonly iteration: number;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmSessionStateLogDTO": unique symbol;
-    };
+        readonly "ssm.chaincode.dsl.model.SsmSessionStateDTO": unique symbol;
+    } & WithPrivate["__doNotUseOrImplementIt"] & SsmSessionDTO["__doNotUseOrImplementIt"];
 }
 export declare class SsmSessionStateLog implements SsmSessionStateLogDTO {
     constructor(txId: string, state: SsmSessionState);
@@ -730,13 +723,11 @@ export declare namespace SsmSessionStateLog {
         const constructor: abstract new () => SsmSessionStateLog;
     }
 }
-export declare interface SsmTransitionDTO {
-    readonly from: number;
-    readonly to: number;
-    readonly role: string;
-    readonly action: string;
+export declare interface SsmSessionStateLogDTO {
+    readonly txId: string;
+    readonly state: SsmSessionStateDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.SsmTransitionDTO": unique symbol;
+        readonly "ssm.chaincode.dsl.model.SsmSessionStateLogDTO": unique symbol;
     };
 }
 export declare class SsmTransition implements SsmTransitionDTO {
@@ -757,16 +748,19 @@ export declare namespace SsmTransition {
         const constructor: abstract new () => SsmTransition;
     }
 }
+export declare interface SsmTransitionDTO {
+    readonly from: number;
+    readonly to: number;
+    readonly role: string;
+    readonly action: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.chaincode.dsl.model.SsmTransitionDTO": unique symbol;
+    };
+}
 export declare interface WithPrivate {
     readonly private: Nullable<KtMap<string, string>>;
     readonly __doNotUseOrImplementIt: {
         readonly "ssm.chaincode.dsl.model.WithPrivate": unique symbol;
-    };
-}
-export declare interface SsmUriDTO {
-    readonly uri: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.chaincode.dsl.model.uri.SsmUriDTO": unique symbol;
     };
 }
 export declare class SsmUri implements SsmUriDTO {
@@ -801,6 +795,12 @@ export declare namespace SsmUri {
             }
         }
     }
+}
+export declare interface SsmUriDTO {
+    readonly uri: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.chaincode.dsl.model.uri.SsmUriDTO": unique symbol;
+    };
 }
 export declare class SsmGetAdminQuery implements SsmQueryDTO {
     constructor(chaincodeUri: ChaincodeUri, name: string);
@@ -1038,11 +1038,16 @@ export declare namespace SsmListUserResult {
         const constructor: abstract new () => SsmListUserResult;
     }
 }
-export declare interface DatabaseDTO {
-    readonly name: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.model.DatabaseDTO": unique symbol;
-    };
+export declare class ChaincodeLscc {
+    constructor(_id: string, _rev: string);
+    get _id(): string;
+    get _rev(): string;
+}
+export declare namespace ChaincodeLscc {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ChaincodeLscc;
+    }
 }
 export declare class Database implements DatabaseDTO {
     constructor(name: string);
@@ -1054,14 +1059,6 @@ export declare namespace Database {
     namespace $metadata$ {
         const constructor: abstract new () => Database;
     }
-}
-export declare interface DatabaseChangesDTO {
-    readonly changeEventId: string;
-    readonly docType: Nullable<DocType<unknown>>;
-    readonly objectId: string;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.model.DatabaseChangesDTO": unique symbol;
-    };
 }
 export declare class DatabaseChanges implements DatabaseChangesDTO {
     constructor(changeEventId: string, docType: Nullable<DocType<unknown>>, objectId: string);
@@ -1075,6 +1072,20 @@ export declare namespace DatabaseChanges {
     namespace $metadata$ {
         const constructor: abstract new () => DatabaseChanges;
     }
+}
+export declare interface DatabaseChangesDTO {
+    readonly changeEventId: string;
+    readonly docType: Nullable<DocType<unknown>>;
+    readonly objectId: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.model.DatabaseChangesDTO": unique symbol;
+    };
+}
+export declare interface DatabaseDTO {
+    readonly name: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.model.DatabaseDTO": unique symbol;
+    };
 }
 export declare abstract class DocType<out T extends unknown> {
     private constructor();
@@ -1152,29 +1163,6 @@ export declare namespace DocType {
         }
     }
 }
-export declare class ChaincodeLscc {
-    constructor(_id: string, _rev: string);
-    get _id(): string;
-    get _rev(): string;
-}
-export declare namespace ChaincodeLscc {
-    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
-    namespace $metadata$ {
-        const constructor: abstract new () => ChaincodeLscc;
-    }
-}
-export declare interface CouchdbAdminListQueryDTO extends Query {
-    readonly chaincodeUri: ChaincodeUriDTO;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbAdminListQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbAdminListQueryResultDTO extends Event {
-    readonly items: KtList<AgentDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbAdminListQueryResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
-}
 export declare class CouchdbAdminListQuery implements CouchdbAdminListQueryDTO {
     constructor(chaincodeUri: ChaincodeUri);
     get chaincodeUri(): ChaincodeUri;
@@ -1185,6 +1173,12 @@ export declare namespace CouchdbAdminListQuery {
     namespace $metadata$ {
         const constructor: abstract new () => CouchdbAdminListQuery;
     }
+}
+export declare interface CouchdbAdminListQueryDTO extends Query {
+    readonly chaincodeUri: ChaincodeUriDTO;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbAdminListQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbAdminListQueryResult implements CouchdbAdminListQueryResultDTO {
     constructor(items: KtList<Agent>);
@@ -1197,15 +1191,10 @@ export declare namespace CouchdbAdminListQueryResult {
         const constructor: abstract new () => CouchdbAdminListQueryResult;
     }
 }
-export declare interface CouchdbChaincodeListQueryDTO extends Query {
+export declare interface CouchdbAdminListQueryResultDTO extends Event {
+    readonly items: KtList<AgentDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbChaincodeListQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbChaincodeListQueryResultDTO extends Event {
-    readonly items: KtList<ChaincodeUriDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbChaincodeListQueryResultDTO": unique symbol;
+        readonly "ssm.couchdb.dsl.query.CouchdbAdminListQueryResultDTO": unique symbol;
     } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbChaincodeListQuery implements CouchdbChaincodeListQueryDTO {
@@ -1218,6 +1207,11 @@ export declare namespace CouchdbChaincodeListQuery {
         const constructor: abstract new () => CouchdbChaincodeListQuery;
     }
 }
+export declare interface CouchdbChaincodeListQueryDTO extends Query {
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbChaincodeListQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbChaincodeListQueryResult implements CouchdbChaincodeListQueryResultDTO {
     constructor(items: KtList<ChaincodeUri>);
     get items(): KtList<ChaincodeUri>;
@@ -1229,22 +1223,10 @@ export declare namespace CouchdbChaincodeListQueryResult {
         const constructor: abstract new () => CouchdbChaincodeListQueryResult;
     }
 }
-export declare interface CouchdbDatabaseGetChangesQueryDTO extends Query {
-    readonly channelId: string;
-    readonly chaincodeId: string;
-    readonly ssmName: string;
-    readonly sessionName: Nullable<string>;
-    readonly lastEventId: Nullable<string>;
-    readonly limit: Nullable<bigint>;
+export declare interface CouchdbChaincodeListQueryResultDTO extends Event {
+    readonly items: KtList<ChaincodeUriDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbDatabaseGetChangesQueryResultDTO extends Event {
-    readonly items: KtList<DatabaseChangesDTO>;
-    readonly lastEventId: Nullable<string>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQueryResultDTO": unique symbol;
+        readonly "ssm.couchdb.dsl.query.CouchdbChaincodeListQueryResultDTO": unique symbol;
     } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbDatabaseGetChangesQuery implements CouchdbDatabaseGetChangesQueryDTO {
@@ -1263,6 +1245,17 @@ export declare namespace CouchdbDatabaseGetChangesQuery {
         const constructor: abstract new () => CouchdbDatabaseGetChangesQuery;
     }
 }
+export declare interface CouchdbDatabaseGetChangesQueryDTO extends Query {
+    readonly channelId: string;
+    readonly chaincodeId: string;
+    readonly ssmName: string;
+    readonly sessionName: Nullable<string>;
+    readonly lastEventId: Nullable<string>;
+    readonly limit: Nullable<bigint>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbDatabaseGetChangesQueryResult implements CouchdbDatabaseGetChangesQueryResultDTO {
     constructor(items: KtList<DatabaseChanges>, lastEventId: Nullable<string>);
     get items(): KtList<DatabaseChanges>;
@@ -1275,17 +1268,11 @@ export declare namespace CouchdbDatabaseGetChangesQueryResult {
         const constructor: abstract new () => CouchdbDatabaseGetChangesQueryResult;
     }
 }
-export declare interface CouchdbDatabaseGetQueryDTO extends Query {
-    readonly channelId: string;
-    readonly chaincodeId: string;
+export declare interface CouchdbDatabaseGetChangesQueryResultDTO extends Event {
+    readonly items: KtList<DatabaseChangesDTO>;
+    readonly lastEventId: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbDatabaseGetQueryResultDTO extends Event {
-    readonly item: Nullable<DatabaseDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetQueryResultDTO": unique symbol;
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetChangesQueryResultDTO": unique symbol;
     } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbDatabaseGetQuery implements CouchdbDatabaseGetQueryDTO {
@@ -1300,6 +1287,13 @@ export declare namespace CouchdbDatabaseGetQuery {
         const constructor: abstract new () => CouchdbDatabaseGetQuery;
     }
 }
+export declare interface CouchdbDatabaseGetQueryDTO extends Query {
+    readonly channelId: string;
+    readonly chaincodeId: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbDatabaseGetQueryResult implements CouchdbDatabaseGetQueryResultDTO {
     constructor(item: Nullable<Database>);
     get item(): Nullable<Database>;
@@ -1311,20 +1305,11 @@ export declare namespace CouchdbDatabaseGetQueryResult {
         const constructor: abstract new () => CouchdbDatabaseGetQueryResult;
     }
 }
-export declare interface CouchdbDatabaseListQueryDTO extends PageQueryDTO {
-    readonly channelId: Nullable<string>;
-    readonly chaincodeId: Nullable<string>;
+export declare interface CouchdbDatabaseGetQueryResultDTO extends Event {
+    readonly item: Nullable<DatabaseDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseListQueryDTO": unique symbol;
-    } & PageQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbDatabaseListQueryResultDTO extends PageQueryResultDTO<DatabaseDTO> {
-    readonly total: number;
-    readonly pagination: Nullable<OffsetPaginationDTO>;
-    readonly items: KtList<DatabaseDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseListQueryResultDTO": unique symbol;
-    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseGetQueryResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbDatabaseListQuery implements CouchdbDatabaseListQueryDTO {
     constructor(pagination?: Nullable<OffsetPaginationDTO>, channelId?: Nullable<string>, chaincodeId?: Nullable<string>);
@@ -1339,6 +1324,13 @@ export declare namespace CouchdbDatabaseListQuery {
         const constructor: abstract new () => CouchdbDatabaseListQuery;
     }
 }
+export declare interface CouchdbDatabaseListQueryDTO extends PageQueryDTO {
+    readonly channelId: Nullable<string>;
+    readonly chaincodeId: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseListQueryDTO": unique symbol;
+    } & PageQueryDTO["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbDatabaseListQueryResult implements CouchdbDatabaseListQueryResultDTO {
     constructor(pagination: Nullable<OffsetPaginationDTO>, items: KtList<DatabaseDTO>, total: number);
     get pagination(): Nullable<OffsetPaginationDTO>;
@@ -1352,20 +1344,13 @@ export declare namespace CouchdbDatabaseListQueryResult {
         const constructor: abstract new () => CouchdbDatabaseListQueryResult;
     }
 }
-export declare interface CouchdbSsmGetQueryDTO extends Query {
-    readonly channelId: string;
-    readonly chaincodeId: string;
-    readonly ssmName: string;
+export declare interface CouchdbDatabaseListQueryResultDTO extends PageQueryResultDTO<DatabaseDTO> {
+    readonly total: number;
+    readonly pagination: Nullable<OffsetPaginationDTO>;
+    readonly items: KtList<DatabaseDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbSsmGetQueryResultDTO extends Event {
-    readonly uri: SsmUri;
-    readonly item: Nullable<SsmDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmGetQueryResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbDatabaseListQueryResultDTO": unique symbol;
+    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbSsmGetQuery implements CouchdbSsmGetQueryDTO {
     constructor(channelId: string, chaincodeId: string, ssmName: string);
@@ -1380,6 +1365,14 @@ export declare namespace CouchdbSsmGetQuery {
         const constructor: abstract new () => CouchdbSsmGetQuery;
     }
 }
+export declare interface CouchdbSsmGetQueryDTO extends Query {
+    readonly channelId: string;
+    readonly chaincodeId: string;
+    readonly ssmName: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmGetQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbSsmGetQueryResult implements CouchdbSsmGetQueryResultDTO {
     constructor(uri: SsmUri, item: Nullable<Ssm>);
     get uri(): SsmUri;
@@ -1392,20 +1385,12 @@ export declare namespace CouchdbSsmGetQueryResult {
         const constructor: abstract new () => CouchdbSsmGetQueryResult;
     }
 }
-export declare interface CouchdbSsmListQueryDTO extends PageQueryDTO {
-    readonly channelId: string;
-    readonly chaincodeId: string;
+export declare interface CouchdbSsmGetQueryResultDTO extends Event {
+    readonly uri: SsmUri;
+    readonly item: Nullable<SsmDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmListQueryDTO": unique symbol;
-    } & PageQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbSsmListQueryResultDTO extends PageQueryResultDTO<SsmDTO> {
-    readonly pagination: Nullable<OffsetPaginationDTO>;
-    readonly items: KtList<SsmDTO>;
-    readonly total: number;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmListQueryResultDTO": unique symbol;
-    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmGetQueryResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbSsmListQuery implements CouchdbSsmListQueryDTO {
     constructor(pagination: Nullable<OffsetPaginationDTO>, channelId: string, chaincodeId: string);
@@ -1420,6 +1405,13 @@ export declare namespace CouchdbSsmListQuery {
         const constructor: abstract new () => CouchdbSsmListQuery;
     }
 }
+export declare interface CouchdbSsmListQueryDTO extends PageQueryDTO {
+    readonly channelId: string;
+    readonly chaincodeId: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmListQueryDTO": unique symbol;
+    } & PageQueryDTO["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbSsmListQueryResult implements CouchdbSsmListQueryResultDTO {
     constructor(pagination: Nullable<OffsetPaginationDTO>, items: KtList<Ssm>, total: number);
     get pagination(): Nullable<OffsetPaginationDTO>;
@@ -1433,19 +1425,13 @@ export declare namespace CouchdbSsmListQueryResult {
         const constructor: abstract new () => CouchdbSsmListQueryResult;
     }
 }
-export declare interface CouchdbSsmSessionStateGetQueryDTO extends Query {
-    readonly chaincodeUri: ChaincodeUriDTO;
-    readonly ssmName: Nullable<string>;
-    readonly sessionName: string;
+export declare interface CouchdbSsmListQueryResultDTO extends PageQueryResultDTO<SsmDTO> {
+    readonly pagination: Nullable<OffsetPaginationDTO>;
+    readonly items: KtList<SsmDTO>;
+    readonly total: number;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateGetQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbSsmSessionStateGetQueryResultDTO extends Event {
-    readonly item: SsmSessionStateDTO;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateGetQueryResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmListQueryResultDTO": unique symbol;
+    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbSsmSessionStateGetQuery implements CouchdbSsmSessionStateGetQueryDTO {
     constructor(chaincodeUri: ChaincodeUri, ssmName: Nullable<string>, sessionName: string);
@@ -1460,6 +1446,14 @@ export declare namespace CouchdbSsmSessionStateGetQuery {
         const constructor: abstract new () => CouchdbSsmSessionStateGetQuery;
     }
 }
+export declare interface CouchdbSsmSessionStateGetQueryDTO extends Query {
+    readonly chaincodeUri: ChaincodeUriDTO;
+    readonly ssmName: Nullable<string>;
+    readonly sessionName: string;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateGetQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbSsmSessionStateGetQueryResult implements CouchdbSsmSessionStateGetQueryResultDTO {
     constructor(item: SsmSessionStateDTO);
     get item(): SsmSessionStateDTO;
@@ -1471,19 +1465,11 @@ export declare namespace CouchdbSsmSessionStateGetQueryResult {
         const constructor: abstract new () => CouchdbSsmSessionStateGetQueryResult;
     }
 }
-export declare interface CouchdbSsmSessionStateListQueryDTO extends PageQueryDTO {
-    readonly chaincodeUri: ChaincodeUriDTO;
-    readonly ssm: Nullable<string>;
+export declare interface CouchdbSsmSessionStateGetQueryResultDTO extends Event {
+    readonly item: SsmSessionStateDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateListQueryDTO": unique symbol;
-    } & PageQueryDTO["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbSsmSessionStateListQueryResultDTO extends PageQueryResultDTO<SsmSessionStateDTO> {
-    readonly pagination: Nullable<OffsetPaginationDTO>;
-    readonly items: KtList<SsmSessionStateDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateListQueryResultDTO": unique symbol;
-    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateGetQueryResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbSsmSessionStateListQuery implements CouchdbSsmSessionStateListQueryDTO {
     constructor(pagination: Nullable<OffsetPaginationDTO> | undefined, chaincodeUri: ChaincodeUri, ssm?: Nullable<string>);
@@ -1498,6 +1484,13 @@ export declare namespace CouchdbSsmSessionStateListQuery {
         const constructor: abstract new () => CouchdbSsmSessionStateListQuery;
     }
 }
+export declare interface CouchdbSsmSessionStateListQueryDTO extends PageQueryDTO {
+    readonly chaincodeUri: ChaincodeUriDTO;
+    readonly ssm: Nullable<string>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateListQueryDTO": unique symbol;
+    } & PageQueryDTO["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbSsmSessionStateListQueryResult implements CouchdbSsmSessionStateListQueryResultDTO {
     constructor(pagination: Nullable<OffsetPaginationDTO>, total: number, items: KtList<SsmSessionStateDTO>);
     get pagination(): Nullable<OffsetPaginationDTO>;
@@ -1511,17 +1504,12 @@ export declare namespace CouchdbSsmSessionStateListQueryResult {
         const constructor: abstract new () => CouchdbSsmSessionStateListQueryResult;
     }
 }
-export declare interface CouchdbUserListQueryDTO extends Query {
-    readonly chaincodeUri: ChaincodeUriDTO;
+export declare interface CouchdbSsmSessionStateListQueryResultDTO extends PageQueryResultDTO<SsmSessionStateDTO> {
+    readonly pagination: Nullable<OffsetPaginationDTO>;
+    readonly items: KtList<SsmSessionStateDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbUserListQueryDTO": unique symbol;
-    } & Query["__doNotUseOrImplementIt"];
-}
-export declare interface CouchdbUserListQueryResultDTO extends Event {
-    readonly items: KtList<AgentDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.couchdb.dsl.query.CouchdbUserListQueryResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "ssm.couchdb.dsl.query.CouchdbSsmSessionStateListQueryResultDTO": unique symbol;
+    } & PageQueryResultDTO<unknown>["__doNotUseOrImplementIt"];
 }
 export declare class CouchdbUserListQuery implements CouchdbUserListQueryDTO {
     constructor(chaincodeUri: ChaincodeUri);
@@ -1534,6 +1522,12 @@ export declare namespace CouchdbUserListQuery {
         const constructor: abstract new () => CouchdbUserListQuery;
     }
 }
+export declare interface CouchdbUserListQueryDTO extends Query {
+    readonly chaincodeUri: ChaincodeUriDTO;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.couchdb.dsl.query.CouchdbUserListQueryDTO": unique symbol;
+    } & Query["__doNotUseOrImplementIt"];
+}
 export declare class CouchdbUserListQueryResult implements CouchdbUserListQueryResultDTO {
     constructor(items: KtList<Agent>);
     get items(): KtList<Agent>;
@@ -1545,10 +1539,11 @@ export declare namespace CouchdbUserListQueryResult {
         const constructor: abstract new () => CouchdbUserListQueryResult;
     }
 }
-export declare interface DataChaincodeListQueryDTO {
+export declare interface CouchdbUserListQueryResultDTO extends Event {
+    readonly items: KtList<AgentDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataChaincodeListQueryDTO": unique symbol;
-    };
+        readonly "ssm.couchdb.dsl.query.CouchdbUserListQueryResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class DataChaincodeListQuery implements DataChaincodeListQueryDTO {
     constructor();
@@ -1560,10 +1555,9 @@ export declare namespace DataChaincodeListQuery {
         const constructor: abstract new () => DataChaincodeListQuery;
     }
 }
-export declare interface DataChaincodeListQueryResultDTO {
-    readonly items: KtList<ChaincodeUri>;
+export declare interface DataChaincodeListQueryDTO {
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataChaincodeListQueryResultDTO": unique symbol;
+        readonly "ssm.data.dsl.features.query.DataChaincodeListQueryDTO": unique symbol;
     };
 }
 export declare class DataChaincodeListQueryResult implements DataChaincodeListQueryResultDTO {
@@ -1577,17 +1571,17 @@ export declare namespace DataChaincodeListQueryResult {
         const constructor: abstract new () => DataChaincodeListQueryResult;
     }
 }
+export declare interface DataChaincodeListQueryResultDTO {
+    readonly items: KtList<ChaincodeUri>;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.data.dsl.features.query.DataChaincodeListQueryResultDTO": unique symbol;
+    };
+}
 export declare interface DataQueryDTO {
     readonly ssmUri: SsmUriDTO;
     readonly __doNotUseOrImplementIt: {
         readonly "ssm.data.dsl.features.query.DataQueryDTO": unique symbol;
     };
-}
-export declare interface DataSsmGetQueryDTO extends DataQueryDTO {
-    readonly ssmUri: SsmUriDTO;
-    readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmGetQueryDTO": unique symbol;
-    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmGetQuery implements DataSsmGetQueryDTO {
     constructor(ssmUri: SsmUri);
@@ -1600,11 +1594,11 @@ export declare namespace DataSsmGetQuery {
         const constructor: abstract new () => DataSsmGetQuery;
     }
 }
-export declare interface DataSsmGetQueryResultDTO {
-    readonly item: Nullable<DataSsm>;
+export declare interface DataSsmGetQueryDTO extends DataQueryDTO {
+    readonly ssmUri: SsmUriDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmGetQueryResultDTO": unique symbol;
-    };
+        readonly "ssm.data.dsl.features.query.DataSsmGetQueryDTO": unique symbol;
+    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmGetQueryResult implements DataSsmGetQueryResultDTO {
     constructor(item: Nullable<DataSsm>);
@@ -1617,9 +1611,10 @@ export declare namespace DataSsmGetQueryResult {
         const constructor: abstract new () => DataSsmGetQueryResult;
     }
 }
-export declare interface DataSsmListQueryDTO {
+export declare interface DataSsmGetQueryResultDTO {
+    readonly item: Nullable<DataSsm>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmListQueryDTO": unique symbol;
+        readonly "ssm.data.dsl.features.query.DataSsmGetQueryResultDTO": unique symbol;
     };
 }
 export declare class DataSsmListQuery implements DataSsmListQueryDTO {
@@ -1633,10 +1628,9 @@ export declare namespace DataSsmListQuery {
         const constructor: abstract new () => DataSsmListQuery;
     }
 }
-export declare interface DataSsmListQueryResultDTO {
-    readonly items: KtList<DataSsmDTO>;
+export declare interface DataSsmListQueryDTO {
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmListQueryResultDTO": unique symbol;
+        readonly "ssm.data.dsl.features.query.DataSsmListQueryDTO": unique symbol;
     };
 }
 export declare class DataSsmListQueryResult implements DataSsmListQueryResultDTO {
@@ -1650,12 +1644,11 @@ export declare namespace DataSsmListQueryResult {
         const constructor: abstract new () => DataSsmListQueryResult;
     }
 }
-export declare interface DataSsmSessionGetQueryDTO extends DataQueryDTO {
-    readonly sessionName: string;
-    readonly ssmUri: SsmUriDTO;
+export declare interface DataSsmListQueryResultDTO {
+    readonly items: KtList<DataSsmDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionGetQueryDTO": unique symbol;
-    } & DataQueryDTO["__doNotUseOrImplementIt"];
+        readonly "ssm.data.dsl.features.query.DataSsmListQueryResultDTO": unique symbol;
+    };
 }
 export declare class DataSsmSessionGetQuery implements DataSsmSessionGetQueryDTO {
     constructor(sessionName: string, ssmUri: SsmUri);
@@ -1669,11 +1662,12 @@ export declare namespace DataSsmSessionGetQuery {
         const constructor: abstract new () => DataSsmSessionGetQuery;
     }
 }
-export declare interface DataSsmSessionGetQueryResultDTO extends Event {
-    readonly item: Nullable<DataSsmSessionDTO>;
+export declare interface DataSsmSessionGetQueryDTO extends DataQueryDTO {
+    readonly sessionName: string;
+    readonly ssmUri: SsmUriDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionGetQueryResultDTO": unique symbol;
-    } & Event["__doNotUseOrImplementIt"];
+        readonly "ssm.data.dsl.features.query.DataSsmSessionGetQueryDTO": unique symbol;
+    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmSessionGetQueryResult implements DataSsmSessionGetQueryResultDTO {
     constructor(item: Nullable<DataSsmSession>);
@@ -1686,10 +1680,11 @@ export declare namespace DataSsmSessionGetQueryResult {
         const constructor: abstract new () => DataSsmSessionGetQueryResult;
     }
 }
-export declare interface DataSsmSessionListQueryDTO extends DataQueryDTO {
+export declare interface DataSsmSessionGetQueryResultDTO extends Event {
+    readonly item: Nullable<DataSsmSessionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionListQueryDTO": unique symbol;
-    } & DataQueryDTO["__doNotUseOrImplementIt"];
+        readonly "ssm.data.dsl.features.query.DataSsmSessionGetQueryResultDTO": unique symbol;
+    } & Event["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmSessionListQuery implements DataSsmSessionListQueryDTO {
     constructor(ssmUri: SsmUri);
@@ -1702,11 +1697,10 @@ export declare namespace DataSsmSessionListQuery {
         const constructor: abstract new () => DataSsmSessionListQuery;
     }
 }
-export declare interface DataSsmSessionListQueryResultDTO {
-    readonly items: KtList<DataSsmSessionDTO>;
+export declare interface DataSsmSessionListQueryDTO extends DataQueryDTO {
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionListQueryResultDTO": unique symbol;
-    };
+        readonly "ssm.data.dsl.features.query.DataSsmSessionListQueryDTO": unique symbol;
+    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmSessionListQueryResult implements DataSsmSessionListQueryResultDTO {
     constructor(items: KtList<DataSsmSession>);
@@ -1719,13 +1713,11 @@ export declare namespace DataSsmSessionListQueryResult {
         const constructor: abstract new () => DataSsmSessionListQueryResult;
     }
 }
-export declare interface DataSsmSessionLogGetQueryDTO extends DataQueryDTO {
-    readonly sessionName: string;
-    readonly txId: string;
-    readonly ssmUri: SsmUriDTO;
+export declare interface DataSsmSessionListQueryResultDTO {
+    readonly items: KtList<DataSsmSessionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionLogGetQueryDTO": unique symbol;
-    } & DataQueryDTO["__doNotUseOrImplementIt"];
+        readonly "ssm.data.dsl.features.query.DataSsmSessionListQueryResultDTO": unique symbol;
+    };
 }
 export declare class DataSsmSessionLogGetQuery implements DataSsmSessionLogGetQueryDTO {
     constructor(sessionName: string, txId: string, ssmUri: SsmUri);
@@ -1740,11 +1732,13 @@ export declare namespace DataSsmSessionLogGetQuery {
         const constructor: abstract new () => DataSsmSessionLogGetQuery;
     }
 }
-export declare interface DataSsmSessionLogGetQueryResultDTO {
-    readonly item: Nullable<DataSsmSessionStateDTO>;
+export declare interface DataSsmSessionLogGetQueryDTO extends DataQueryDTO {
+    readonly sessionName: string;
+    readonly txId: string;
+    readonly ssmUri: SsmUriDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionLogGetQueryResultDTO": unique symbol;
-    };
+        readonly "ssm.data.dsl.features.query.DataSsmSessionLogGetQueryDTO": unique symbol;
+    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class DataSsmSessionLogGetQueryResult implements DataSsmSessionLogGetQueryResultDTO {
     constructor(item: Nullable<DataSsmSessionState>);
@@ -1757,12 +1751,11 @@ export declare namespace DataSsmSessionLogGetQueryResult {
         const constructor: abstract new () => DataSsmSessionLogGetQueryResult;
     }
 }
-export declare interface DataSsmSessionLogListQueryDTO extends DataQueryDTO {
-    readonly sessionName: string;
-    readonly ssmUri: SsmUriDTO;
+export declare interface DataSsmSessionLogGetQueryResultDTO {
+    readonly item: Nullable<DataSsmSessionStateDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionLogListQueryDTO": unique symbol;
-    } & DataQueryDTO["__doNotUseOrImplementIt"];
+        readonly "ssm.data.dsl.features.query.DataSsmSessionLogGetQueryResultDTO": unique symbol;
+    };
 }
 export declare class DataSsmSessionLogListQuery implements DataSsmSessionLogListQueryDTO {
     constructor(sessionName: string, ssmUri: SsmUri);
@@ -1776,11 +1769,12 @@ export declare namespace DataSsmSessionLogListQuery {
         const constructor: abstract new () => DataSsmSessionLogListQuery;
     }
 }
-export declare interface DataSsmSessionLogListQueryResultDTO {
-    readonly items: KtList<DataSsmSessionState>;
+export declare interface DataSsmSessionLogListQueryDTO extends DataQueryDTO {
+    readonly sessionName: string;
+    readonly ssmUri: SsmUriDTO;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.features.query.DataSsmSessionLogListQueryResultDTO": unique symbol;
-    };
+        readonly "ssm.data.dsl.features.query.DataSsmSessionLogListQueryDTO": unique symbol;
+    } & DataQueryDTO["__doNotUseOrImplementIt"];
 }
 export declare class SsmSessionLogListQueryResult implements DataSsmSessionLogListQueryResultDTO {
     constructor(items: KtList<DataSsmSessionState>);
@@ -1793,10 +1787,10 @@ export declare namespace SsmSessionLogListQueryResult {
         const constructor: abstract new () => SsmSessionLogListQueryResult;
     }
 }
-export declare interface DataChannelDTO {
-    readonly id: string;
+export declare interface DataSsmSessionLogListQueryResultDTO {
+    readonly items: KtList<DataSsmSessionState>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.model.DataChannelDTO": unique symbol;
+        readonly "ssm.data.dsl.features.query.DataSsmSessionLogListQueryResultDTO": unique symbol;
     };
 }
 export declare class DataChannel implements DataChannelDTO {
@@ -1810,13 +1804,10 @@ export declare namespace DataChannel {
         const constructor: abstract new () => DataChannel;
     }
 }
-export declare interface DataSsmDTO {
-    readonly uri: SsmUriDTO;
-    readonly ssm: SsmDTO;
-    readonly channel: DataChannelDTO;
-    readonly version: Nullable<string>;
+export declare interface DataChannelDTO {
+    readonly id: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.model.DataSsmDTO": unique symbol;
+        readonly "ssm.data.dsl.model.DataChannelDTO": unique symbol;
     };
 }
 export declare class DataSsm implements DataSsmDTO {
@@ -1833,15 +1824,13 @@ export declare namespace DataSsm {
         const constructor: abstract new () => DataSsm;
     }
 }
-export declare interface DataSsmSessionDTO {
-    readonly ssmUri: SsmUri;
-    readonly sessionName: string;
-    readonly state: DataSsmSessionStateDTO;
+export declare interface DataSsmDTO {
+    readonly uri: SsmUriDTO;
+    readonly ssm: SsmDTO;
     readonly channel: DataChannelDTO;
-    readonly transaction: Nullable<TransactionDTO>;
-    readonly transactions: KtList<TransactionDTO>;
+    readonly version: Nullable<string>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.model.DataSsmSessionDTO": unique symbol;
+        readonly "ssm.data.dsl.model.DataSsmDTO": unique symbol;
     };
 }
 export declare class DataSsmSession implements DataSsmSessionDTO {
@@ -1860,11 +1849,15 @@ export declare namespace DataSsmSession {
         const constructor: abstract new () => DataSsmSession;
     }
 }
-export declare interface DataSsmSessionStateDTO {
-    readonly details: SsmSessionStateDTO;
+export declare interface DataSsmSessionDTO {
+    readonly ssmUri: SsmUri;
+    readonly sessionName: string;
+    readonly state: DataSsmSessionStateDTO;
+    readonly channel: DataChannelDTO;
     readonly transaction: Nullable<TransactionDTO>;
+    readonly transactions: KtList<TransactionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.model.DataSsmSessionStateDTO": unique symbol;
+        readonly "ssm.data.dsl.model.DataSsmSessionDTO": unique symbol;
     };
 }
 export declare class DataSsmSessionState implements DataSsmSessionStateDTO {
@@ -1879,10 +1872,11 @@ export declare namespace DataSsmSessionState {
         const constructor: abstract new () => DataSsmSessionState;
     }
 }
-export declare interface DataSsmUserDTO {
-    readonly agent: AgentDTO;
+export declare interface DataSsmSessionStateDTO {
+    readonly details: SsmSessionStateDTO;
+    readonly transaction: Nullable<TransactionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "ssm.data.dsl.model.DataSsmUserDTO": unique symbol;
+        readonly "ssm.data.dsl.model.DataSsmSessionStateDTO": unique symbol;
     };
 }
 export declare class DataSsmUser implements DataSsmUserDTO {
@@ -1895,4 +1889,10 @@ export declare namespace DataSsmUser {
     namespace $metadata$ {
         const constructor: abstract new () => DataSsmUser;
     }
+}
+export declare interface DataSsmUserDTO {
+    readonly agent: AgentDTO;
+    readonly __doNotUseOrImplementIt: {
+        readonly "ssm.data.dsl.model.DataSsmUserDTO": unique symbol;
+    };
 }

@@ -2,11 +2,9 @@ package ssm.tx.dsl.features.user
 
 import f2.dsl.fnc.F2Function
 import io.komune.c2.chaincode.dsl.ChaincodeUriDTO
-import io.komune.c2.chaincode.dsl.TransactionId
 import ssm.chaincode.dsl.model.Agent
 import ssm.chaincode.dsl.model.AgentName
 import ssm.tx.dsl.features.SsmCommandDTO
-import ssm.tx.dsl.features.SsmCommandResultDTO
 
 /**
  * Grant user.
@@ -32,12 +30,3 @@ class SsmUserGrantCommand(
      */
     val agent: Agent,
 ) : SsmCommandDTO
-
-/**
- * @d2 event
- * @parent [SsmTxUserGrantFunction]
- * @title Grant User: Response
- */
-class SsmUserGrantedResult(
-    override val transactionId: TransactionId,
-) : SsmCommandResultDTO

@@ -5,7 +5,6 @@ import io.komune.c2.chaincode.dsl.ChaincodeUri
 import kotlin.js.JsExport
 import kotlin.js.JsName
 import kotlinx.serialization.Serializable
-import ssm.chaincode.dsl.SsmItemResultDTO
 import ssm.chaincode.dsl.SsmQueryDTO
 import ssm.chaincode.dsl.model.Ssm
 import ssm.chaincode.dsl.model.SsmName
@@ -35,18 +34,3 @@ class SsmGetQuery(
      */
     val name: SsmName,
 ) : SsmQueryDTO
-
-/**
- * @d2 event
- * @parent [SsmGetQueryFunction]
- * @title Get SSM: Result
- */
-@JsExport
-@Serializable
-@JsName("SsmGetResult")
-class SsmGetResult(
-    /**
-     * The ssm found.
-     */
-    override val item: Ssm?,
-) : SsmItemResultDTO<Ssm>

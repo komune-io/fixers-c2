@@ -1,13 +1,10 @@
 package s2.sample.did.app.config
 
 import org.springframework.context.annotation.Configuration
-import org.springframework.stereotype.Service
 import s2.dsl.automate.S2Automate
 import s2.sample.did.app.entity.DidEntity
-import s2.sample.did.domain.DidId
 import s2.sample.did.domain.DidState
 import s2.sample.did.domain.didS2
-import s2.spring.automate.executor.S2AutomateExecutorSpring
 import s2.spring.automate.ssm.S2SsmConfigurerAdapter
 import ssm.chaincode.dsl.model.Agent
 import io.komune.c2.chaincode.dsl.ChaincodeUri
@@ -33,6 +30,3 @@ class DidS2Config(
 
     override fun signerAgent(): Agent = Agent.loadFromFile(name = "ssm-admin", filename = "user/ssm-admin")
 }
-
-@Service
-class DidS2Aggregate : S2AutomateExecutorSpring<DidState, DidId, DidEntity>()

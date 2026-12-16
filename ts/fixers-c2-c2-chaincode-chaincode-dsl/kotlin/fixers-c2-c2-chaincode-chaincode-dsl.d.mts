@@ -332,15 +332,6 @@ export declare namespace PagePagination {
         const constructor: abstract new () => PagePagination;
     }
 }
-export declare interface BlockDTO {
-    readonly blockId: number;
-    readonly previousHash: Int8Array;
-    readonly dataHash: Int8Array;
-    readonly transactions: KtList<TransactionDTO>;
-    readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.BlockDTO": unique symbol;
-    };
-}
 export declare class Block implements BlockDTO {
     constructor(blockId: number, previousHash: Int8Array, dataHash: Int8Array, transactions: KtList<Transaction>);
     get blockId(): number;
@@ -355,10 +346,13 @@ export declare namespace Block {
         const constructor: abstract new () => Block;
     }
 }
-export declare interface ChaincodeUriDTO {
-    readonly uri: string;
+export declare interface BlockDTO {
+    readonly blockId: number;
+    readonly previousHash: Int8Array;
+    readonly dataHash: Int8Array;
+    readonly transactions: KtList<TransactionDTO>;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.ChaincodeUriDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.BlockDTO": unique symbol;
     };
 }
 export declare class ChaincodeUri implements ChaincodeUriDTO {
@@ -391,11 +385,10 @@ export declare namespace ChaincodeUri {
         }
     }
 }
-export declare interface IdentitiesInfoDTO {
-    readonly id: string;
-    readonly mspid: string;
+export declare interface ChaincodeUriDTO {
+    readonly uri: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.IdentitiesInfoDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.ChaincodeUriDTO": unique symbol;
     };
 }
 export declare class IdentitiesInfo implements IdentitiesInfoDTO {
@@ -410,16 +403,11 @@ export declare namespace IdentitiesInfo {
         const constructor: abstract new () => IdentitiesInfo;
     }
 }
-export declare interface TransactionDTO {
-    readonly transactionId: string;
-    readonly blockId: number;
-    readonly timestamp: bigint;
-    readonly isValid: boolean;
-    readonly channelId: string;
-    readonly creator: IdentitiesInfoDTO;
-    readonly nonce: Int8Array;
+export declare interface IdentitiesInfoDTO {
+    readonly id: string;
+    readonly mspid: string;
     readonly __doNotUseOrImplementIt: {
-        readonly "io.komune.c2.chaincode.dsl.TransactionDTO": unique symbol;
+        readonly "io.komune.c2.chaincode.dsl.IdentitiesInfoDTO": unique symbol;
     };
 }
 export declare class Transaction implements TransactionDTO {
@@ -438,4 +426,16 @@ export declare namespace Transaction {
     namespace $metadata$ {
         const constructor: abstract new () => Transaction;
     }
+}
+export declare interface TransactionDTO {
+    readonly transactionId: string;
+    readonly blockId: number;
+    readonly timestamp: bigint;
+    readonly isValid: boolean;
+    readonly channelId: string;
+    readonly creator: IdentitiesInfoDTO;
+    readonly nonce: Int8Array;
+    readonly __doNotUseOrImplementIt: {
+        readonly "io.komune.c2.chaincode.dsl.TransactionDTO": unique symbol;
+    };
 }
