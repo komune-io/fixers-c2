@@ -16,9 +16,11 @@ dependencies {
     implementation(libs.jackson.module.kotlin)
     implementation(libs.slf4j.api)
 
-    // Enforce platform versions
-    implementation(enforcedPlatform(libs.grpc.bom))
-    implementation(enforcedPlatform(libs.protobuf.bom))
+    // Enforce platform versions. `api`, like fabric-gateway: consumers' compile classpaths
+    // see fabric-gateway's gRPC deps too, and without the BOM there the Spring Boot BOM
+    // downgrades them (grpc-stub 1.84.1 -> guava 33.6.0, GHSA-xxph-c9ww-hj94).
+    api(enforcedPlatform(libs.grpc.bom))
+    api(enforcedPlatform(libs.protobuf.bom))
 
     // Fabric Gateway API
     api(libs.fabric.gateway) {
