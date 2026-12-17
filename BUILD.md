@@ -169,9 +169,13 @@ Notes for when the build fails on verification:
   else sees. Regenerate from a machine that resolves them, or add a `<trusted-artifacts>` entry.
 - `-SNAPSHOT` artifacts of sibling `io.komune` libraries are trusted by group, since their checksums
   change on every publish.
-- `<ignored-keys>` lists keys that could not be fetched when the file was generated; those artifacts
-  stay on checksum verification. Regenerating from a machine with working key server access shrinks
-  that list and moves more artifacts onto signatures.
+- `<ignored-keys>` lists keys Gradle must not use. Gradle adds a key there when it cannot fetch it,
+  but never removes it, even once the key is exported into the keyring. A key that is both ignored and
+  in the keyring breaks the next regen: Gradle writes a `<pgp>` entry with no checksum for each new
+  artifact the key signs, and verification then rejects that artifact because the key is ignored.
+  When a key in `<ignored-keys>` has reached `verification-keyring.keys`, remove it from the list.
+  Only keys that must never be used should stay there, such as a revoked key, and each of those
+  artifacts needs a `<sha256>`.
 
 ## Environment Variables
 

@@ -10,19 +10,7 @@
          <trust group="org\.nodejs" name="node" regex="true" reason="Kotlin/JS toolchain downloads an OS-specific node distribution; checksums differ per platform."/>
       </trusted-artifacts>
       <ignored-keys>
-         <ignored-key id="02216ED811210DAA" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="0CC0B712FEE75827" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="1646B01B86E50310" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="31D2D79DF7E85DD3" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="379CE192D401AB61" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="3D002DBC5EA9615F" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="81687E7ADCE55FF3" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="94B291AEF984A085" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="B341DDB020FCB6AB" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="CA62973FBF0451C0" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="D1031D14464180E0" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="D2336E31CB1299F4" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="D908A43FB7EC07AC" reason="Key couldn't be downloaded from any key server"/>
+         <ignored-key id="94B291AEF984A085" reason="Revoked on 2021-04-17 (superseded by E9CC3CD1AE59E851E4DB3FA350FFD7487D34B5B9)"/>
       </ignored-keys>
       <trusted-keys>
          <trusted-key id="06D0369BE1D0B06997DA66E8C33B56C147B01975" group="^org[.]sonarsource[.]scanner($|([.].*))" regex="true"/>
