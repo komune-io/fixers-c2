@@ -40,7 +40,3 @@ updates:
     directory: "/infra/hadolint"
     schedule:
       interval: "weekly"
-  - package-ecosystem: "docker-compose"
-    directory: "/infra/docker-compose"
-    schedule:
-      interval: "weekly"
