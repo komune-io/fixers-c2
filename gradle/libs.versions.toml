@@ -5,7 +5,7 @@ fabricGateway = "1.13.0"
 grpc = "1.86.0"
 protobuf = "4.36.2"
 bouncycastle = "1.87"
-cloudant = "0.10.26"
+cloudant = "0.10.28"
 mockk = "1.14.13"
 
 [libraries]
